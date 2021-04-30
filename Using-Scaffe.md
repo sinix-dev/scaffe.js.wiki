@@ -7,8 +7,8 @@ await scaffe.generate(templateDir, outDir)
 ```
 
 The template directory could have two types of files.
-- That needs to evaluated as EJS files (filename prefixed by `_` e.g. `_package.json` will be copied to `package.json` with ejs-evaluated content)
-- That just need to be copied exactly (normal file which will be copied as it is to output directory)
+- That needs to be evaluated as EJS files (filename prefixed by `_`, e.g. `_package.json` will be copied to `package.json` with ejs-evaluated content)
+- That just needs to be copied exactly (normal file which will be copied as it is to output directory)
 
 ```
 _package.json
@@ -65,7 +65,7 @@ const s = scaffe.generate(templateDir, outDir, config)
 if(addCommonAssets){
   // In this case, we appended target path with "/" to show that we want all the files tracked by
   // src glob string in assets folder
-  // if we choose to not end with "/" than this will dump content of any 1 file to "assets" file
+  // if we choose to not end with "/" then this will dump content of any 1 file to "assets" file
   s.add("../common/assets/**/*", "assets/")
 }
 
@@ -86,9 +86,6 @@ await scaffe.generate(templateDir, outDir, config)
 const s = scaffe.generate(templateDir, outDir, config)
 
 if(dontAddDocs){
-  // In this case, we appended target path with "/" to show that we want all the files tracked by
-  // src glob string in assets folder
-  // if we choose to not end with "/" than this will dump content of any 1 file to "assets" file
   s.ignore("docs/**/*")
 }
 
@@ -113,7 +110,7 @@ try { await s } catch(err) { console.log(err) }
 ### NOTE
 - All source paths in `add` and `ignore` should be relative to `templateDir`
 - All target paths in `add` and `ignore` should be relative to `outDir`
-- Adding a file using `add` which already exist in the template or had been previously added by `add` will get overridden
+- Adding a file, using `add`, which already exists in the template or had been previously added by `add` will get overridden
 ```javascript
 scaffe.generate(templateDir, outDir, { overwrite: true, variables: { name: "app" })
   .add("../common/assets/logo.png", "assets/logo.png") // this will get ignored
