@@ -94,6 +94,21 @@ if(dontAddDocs){
 await s
 ```
 
+### Catching Errors
+The ideal way to catch errors in scaffe is to use try-catch clause.
+
+```javascript
+try {
+  const s = scaffe.generate(templateDir, outDir, config)
+} catch(err) {
+  console.log(err)
+}
+
+s.ignore("docs/**/*")
+
+try { await s } catch(err) { console.log(err) }
+```
+
 ### NOTE
 - All source paths in `add` and `ignore` should be relative to `templateDir`
 - All target paths in `add` and `ignore` should be relative to `outDir`
