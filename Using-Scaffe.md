@@ -47,6 +47,7 @@ aren't a part of the current template folder.
 
 - Source path also supports glob pattern, scaffe uses [fast-glob](https://www.npmjs.com/package/fast-glob) behind the scene to track files
 - Target path should end with "/" if trying to infer a directory when using `add` or `ignore`
+- `add` function will not preserve the folder hierarchy
 
 ```javascript
 const config = {
