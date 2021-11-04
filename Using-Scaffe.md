@@ -41,6 +41,18 @@ const config = {
 await scaffe.generate(templateDir, outDir, config)
 ```
 
+### Dot files/folders
+By default, scaffe will ignore dot files & folders. You'll have to pass `{ dot: true }` to make
+scaffe take dotfiles into consideration
+```js
+generator("template", "app", {
+  variables: {
+    version: "0.1.0",
+  },
+  dot: true
+})
+```
+
 ### Add/Ignore files
 We can explicitly add files to the output project even if they
 aren't a part of the current template folder.
@@ -96,11 +108,7 @@ await s
 The ideal way to catch errors in scaffe is to use try-catch clause.
 
 ```javascript
-try {
-  const s = scaffe.generate(templateDir, outDir, config)
-} catch(err) {
-  console.log(err)
-}
+const s = scaffe.generate(templateDir, outDir, config)
 
 s.ignore("docs/**/*")
 
